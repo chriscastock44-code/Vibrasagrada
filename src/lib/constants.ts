@@ -6,3 +6,18 @@
 // Barks & Paws — es la misma línea hasta que Barks & Paws tenga la suya
 // propia.
 export const WHATSAPP_LINK = "https://wa.me/529848040610";
+
+// Dominio canónico del sitio — usado para metadataBase, sitemap.ts,
+// robots.ts y los JSON-LD de structured data, para que todas las URLs
+// absolutas (canonical, Open Graph, sitemap) salgan consistentes sin
+// importar desde qué entorno se genere la página.
+export const SITE_URL = "https://vibrasagrada.mx";
+
+export const INSTAGRAM_HANDLE = "vibra_sagrada_mx";
+export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
+
+// Instagram de Barks & Paws (distinto al de Vibra Sagrada) — mismo que ya
+// usa BpFooter.tsx, centralizado aquí para reutilizarse también en su
+// JSON-LD de Organization.
+export const BP_INSTAGRAM_URL =
+  "https://www.instagram.com/bark.paws?igsh=aXpub2ZwcTBqa2dr&igsi=aXpub2ZwcTBqa2dr&utm_source=qr";

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import BpProductPhotosCarousel from "@/components/BpProductPhotosCarousel";
-import { WHATSAPP_LINK } from "@/lib/constants";
+import JsonLd from "@/components/JsonLd";
+import { WHATSAPP_LINK, SITE_URL } from "@/lib/constants";
 import { getAllBpUpcomingItems } from "@/lib/bpUpcomingItems";
 import { getAllBpProductPhotos } from "@/lib/bpProductPhotos";
 
@@ -11,9 +12,19 @@ import { getAllBpProductPhotos } from "@/lib/bpProductPhotos";
 const HERO_TAGS = ["Tags", "Bandanas", "Totes", "Collares", "Tazas", "Playeras"];
 
 export const metadata: Metadata = {
-  title: "Barks & Paws · Vibra Sagrada",
+  title: "Barks & Paws · Accesorios personalizados para mascotas",
   description:
-    "Accesorios personalizados para mascotas y sus humanos. Tags, bandanas, totes, collares, tazas y playeras. Una marca hija de Vibra Sagrada.",
+    "Tags personalizados para perro, bandanas personalizadas, collares personalizados, totes, tazas y playeras personalizadas para mascotas y sus humanos. Hechos a tu medida. Una marca hija de Vibra Sagrada.",
+  keywords: [
+    "tags personalizados para perro",
+    "placas personalizadas para mascotas",
+    "bandanas personalizadas para perro",
+    "collares personalizados perro",
+    "tazas personalizadas mascotas",
+    "playeras personalizadas para mascotas",
+    "totes personalizados perro",
+  ],
+  alternates: { canonical: "/barks-and-paws" },
 };
 
 // El contenido de "Lo que viene" y "Productos ya hechos" se administra
@@ -36,8 +47,33 @@ export default async function BarksAndPawsPage() {
     getAllBpProductPhotos(),
   ]);
 
+  // Sin oferta/precio a propósito (son piezas que se cotizan por
+  // WhatsApp, no un carrito con precio fijo) — aun así, "Product" con
+  // nombre/descripción/imagen ya le da a un crawler de IA una lista
+  // concreta de qué se vende en vez de tener que adivinarlo del texto.
+  const productsJsonLd =
+    upcomingItems.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: upcomingItems.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "Product",
+              name: item.title,
+              description: item.description,
+              image: item.imageUrl || undefined,
+              brand: { "@type": "Brand", name: "Barks & Paws" },
+              url: `${SITE_URL}/barks-and-paws`,
+            },
+          })),
+        }
+      : null;
+
   return (
     <div>
+      {productsJsonLd && <JsonLd data={productsJsonLd} />}
       {/* HERO — mismo fondo azul/índigo (pattern-bp-grain) que el resto de
           los bloques de marca de Barks & Paws, en vez del crema que tenía
           antes. Sin patitas decorativas ni el crédito "by @VibraSagrada"

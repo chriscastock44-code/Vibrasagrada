@@ -5,7 +5,10 @@ import { formatPrice } from "@/lib/format";
 import type { ProductCategory } from "@/lib/types";
 
 export const metadata = {
-  title: "Tienda — Vibra Sagrada",
+  title: "Tienda",
+  description:
+    "Totes personalizados y playeras personalizadas hechas a tu medida. Diseño autoral, hecho a pedido, con envíos en México.",
+  alternates: { canonical: "/tienda" },
 };
 
 // Products are managed through /admin and can change at any time, so this

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@fontsource/baloo-2/600.css";
 import "@fontsource/baloo-2/700.css";
@@ -10,6 +11,39 @@ import "../globals.css";
 import { CartProvider } from "@/components/CartContext";
 import Header from "@/components/Header";
 import BpFooter from "@/components/BpFooter";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, BP_INSTAGRAM_URL } from "@/lib/constants";
+
+// metadataBase vive aquí (en vez de heredarlo de (site)/layout.tsx) porque
+// este es un root layout aparte con su propio <html> — no comparte árbol
+// de metadata con el grupo (site). Sin esto, las URLs relativas de
+// Open Graph de esta página resolverían mal.
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  openGraph: {
+    type: "website",
+    siteName: "Barks & Paws",
+    locale: "es_MX",
+  },
+};
+
+// Barks & Paws como Organization aparte (marca hija de Vibra Sagrada) para
+// que un crawler de IA que solo lea esta landing entienda de inmediato
+// quién es, qué vende y a quién pertenece, sin tener que cruzarlo con el
+// JSON-LD del sitio principal.
+const BP_ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Barks & Paws",
+  url: `${SITE_URL}/barks-and-paws`,
+  logo: `${SITE_URL}/brand/barks-and-paws-logo.png`,
+  sameAs: [BP_INSTAGRAM_URL],
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Vibra Sagrada",
+    url: SITE_URL,
+  },
+};
 
 // Layout raíz propio (con su <html>/<body>), fuera del grupo de rutas
 // (site) — igual que /admin tiene el suyo — para poder darle a esta landing
@@ -22,6 +56,7 @@ export default function BarksAndPawsLayout({ children }: { children: ReactNode }
   return (
     <html lang="es" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
+        <JsonLd data={BP_ORGANIZATION_JSON_LD} />
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>
