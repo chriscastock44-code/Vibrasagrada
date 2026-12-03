@@ -28,26 +28,47 @@ export const metadata: Metadata = {
     "productos personalizados México",
     "regalos personalizados",
   ],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Vibra Sagrada",
     locale: "es_MX",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Vibra Sagrada — Totes y playeras personalizados",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.png"],
   },
 };
 
-// Organization + WebSite en formato JSON-LD: le da a buscadores y a
-// crawlers de IA una fuente directa y sin ambigüedad de quién es la marca,
-// qué vende y dónde seguirla — en vez de que tengan que inferirlo del
+// Organization + OnlineStore en un solo nodo JSON-LD (schema.org permite
+// varios @type) — le da a buscadores y a crawlers de IA una fuente
+// directa y sin ambigüedad de quién es la marca, que es una tienda en
+// línea, y QUÉ vende (knowsAbout), en vez de que tengan que inferirlo del
 // texto suelto de cada página. Vive en el layout raíz porque aplica a todo
 // el sitio de Vibra Sagrada (Barks & Paws tiene el suyo propio, es una
 // entidad aparte con su propio layout).
 const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["OnlineStore", "Organization"],
   name: "Vibra Sagrada",
   url: SITE_URL,
   logo: `${SITE_URL}/brand/logo.png`,
+  image: `${SITE_URL}/og-image.png`,
   sameAs: [INSTAGRAM_URL],
+  knowsAbout: [
+    "Totes personalizados",
+    "Playeras personalizadas",
+    "Diseño autoral hecho a pedido",
+    "Regalos personalizados",
+  ],
 };
 
 const WEBSITE_JSON_LD = {

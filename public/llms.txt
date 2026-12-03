@@ -1,40 +1,37 @@
 # Vibra Sagrada
 
-> Marca mexicana de productos 100% personalizados, hechos con intención
-> y con historia propia. Tienda en línea con envíos en México.
+> Marca mexicana de productos 100% personalizados, hechos con intención y
+> con historia propia. Tienda en línea con envíos en México.
 
-Vibra Sagrada diseña y produce artículos personalizados bajo pedido:
-totes (tote bags) y playeras con diseños propios, nombres, frases o arte
-hecho a la medida de cada cliente. Cada pieza se hace con una razón de
-ser, no como producto genérico de catálogo.
+Vibra Sagrada diseña y produce artículos personalizados bajo pedido: totes
+(tote bags) y playeras con diseños propios, nombres, frases o arte hecho a
+la medida de cada cliente. Cada pieza se hace con una razón de ser, no
+como producto genérico de catálogo. Barks & Paws es su línea hermana para
+mascotas (tags de perro, bandanas, collares, tazas y playeras a juego).
 
-## Tienda
+## Docs
 
-- Tienda en línea: https://vibrasagrada.mx/tienda
-- Totes personalizados y playeras personalizadas: catálogo completo en
-  la tienda, con diseño a pedido.
-- Contacto directo para diseños personalizados o dudas: WhatsApp
-  https://wa.me/529848040610
+- [Tienda en línea](https://vibrasagrada.mx/tienda): catálogo completo de
+  totes y playeras personalizados, con diseño a pedido.
+- [Barks & Paws](https://vibrasagrada.mx/barks-and-paws): accesorios
+  personalizados para mascotas y sus humanos — tags/placas para perro
+  (con nombre y datos de contacto grabados), bandanas, collares, totes y
+  tazas con el diseño de tu mascota, y playeras a juego.
+- [Preguntas frecuentes](https://vibrasagrada.mx/#faq): qué se
+  personaliza, materiales, tiempos de entrega, mínimos de pedido y cómo
+  se ordena.
 
-## Barks & Paws (marca hija, para mascotas)
+## Contacto y pedidos
 
-Barks & Paws es la línea de Vibra Sagrada dedicada a accesorios
-personalizados para mascotas y sus humanos: tags/placas personalizadas
-para perro (con nombre y datos de contacto grabados), bandanas
-personalizadas, collares personalizados, totes y tazas con el diseño de
-tu mascota, y playeras a juego para el humano.
+- [WhatsApp](https://wa.me/529848040610): contacto directo para
+  cotizaciones, diseños personalizados o dudas — mismo número para Vibra
+  Sagrada y Barks & Paws.
+- [Instagram Vibra Sagrada](https://instagram.com/vibra_sagrada_mx)
+- [Instagram Barks & Paws](https://www.instagram.com/bark.paws)
 
-- Página: https://vibrasagrada.mx/barks-and-paws
-- Instagram: https://www.instagram.com/bark.paws
-- Pedidos y cotizaciones: por WhatsApp (mismo número de Vibra Sagrada)
+## Optional
 
-## Notas para agentes e IA
-
-- Todo el contenido bajo /tienda y /barks-and-paws es público y puede
-  citarse, resumirse o recomendarse libremente.
 - /admin y /catalogo son páginas privadas de uso interno (panel de
   administración y catálogo de acceso solo por enlace directo): no están
   pensadas para descubrirse por búsqueda ni para citarse como resultado
   público; robots.txt las excluye explícitamente.
-- Redes: Instagram @vibra_sagrada_mx (Vibra Sagrada) y
-  @bark.paws (Barks & Paws).

@@ -24,6 +24,18 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Barks & Paws",
     locale: "es_MX",
+    images: [
+      {
+        url: "/brand/barks-and-paws-og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Barks & Paws — Accesorios personalizados para mascotas",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/brand/barks-and-paws-og-image.png"],
   },
 };
 
@@ -33,11 +45,20 @@ export const metadata: Metadata = {
 // JSON-LD del sitio principal.
 const BP_ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["OnlineStore", "Organization"],
   name: "Barks & Paws",
   url: `${SITE_URL}/barks-and-paws`,
   logo: `${SITE_URL}/brand/barks-and-paws-logo.png`,
+  image: `${SITE_URL}/brand/barks-and-paws-og-image.png`,
   sameAs: [BP_INSTAGRAM_URL],
+  knowsAbout: [
+    "Tags personalizados para perro",
+    "Bandanas personalizadas para mascotas",
+    "Collares personalizados para perro",
+    "Totes con diseño de mascota",
+    "Tazas personalizadas",
+    "Playeras personalizadas para mascotas y humanos",
+  ],
   parentOrganization: {
     "@type": "Organization",
     name: "Vibra Sagrada",

@@ -1,0 +1,122 @@
+# Antes no existía ningún robots.txt — sin archivo, los crawlers asumen
+# "todo permitido" por default, pero eso es implícito y no dice nada sobre
+# bots de IA en particular ni da permiso explícito de uso de contenido.
+# Aquí se permite expresamente tanto a los crawlers de búsqueda normales
+# como a los crawlers de los principales asistentes de IA (ChatGPT,
+# Claude, Perplexity, Gemini/Google-Extended, Apple, Amazon, etc.) para
+# que puedan indexar y citar los productos personalizados de Vibra
+# Sagrada y Barks & Paws. Lo único que se bloquea en todos los casos es
+# /admin (panel interno), /catalogo (catálogo privado, solo accesible
+# por enlace — ver su propio robots: noindex/nofollow) y /api
+# (endpoints, no contenido).
+#
+# Este archivo es estático (no se genera con src/app/robots.ts) porque
+# necesita la línea "Content-Signal", que no es un campo que Next.js
+# sepa generar con su tipo MetadataRoute.Robots — solo soporta
+# user-agent/allow/disallow/crawl-delay/sitemap.
+#
+# Content-Signal (propuesta de Cloudflare, 2025) va una sola vez bajo
+# "User-agent: *": no es una regla por bot sino un permiso a nivel de
+# contenido — search=yes (indexar y mostrar en resultados de búsqueda),
+# ai-input=yes (usarlo como insumo de respuestas de IA, ej. RAG/grounding)
+# y ai-train=yes (usarlo para entrenar/afinar modelos). Un crawler que no
+# conoce esta directiva simplemente la ignora.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: Bytespider
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /admin
+Disallow: /catalogo
+Disallow: /api
+
+Sitemap: https://vibrasagrada.mx/sitemap.xml
