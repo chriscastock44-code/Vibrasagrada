@@ -21,3 +21,9 @@ export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
 // JSON-LD de Organization.
 export const BP_INSTAGRAM_URL =
   "https://www.instagram.com/bark.paws?igsh=aXpub2ZwcTBqa2dr&igsi=aXpub2ZwcTBqa2dr&utm_source=qr";
+
+// Google Analytics 4 — Measurement ID de la propiedad "Vibra Sagrada"
+// (cuenta separada de la de otros proyectos). No es un secreto: viaja en
+// texto plano en el HTML de cada visita, así que no hace falta variable de
+// entorno para esto.
+export const GA_MEASUREMENT_ID = "G-CHG2R4XHR9";

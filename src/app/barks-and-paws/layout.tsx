@@ -12,6 +12,7 @@ import { CartProvider } from "@/components/CartContext";
 import Header from "@/components/Header";
 import BpFooter from "@/components/BpFooter";
 import JsonLd from "@/components/JsonLd";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { SITE_URL, BP_INSTAGRAM_URL } from "@/lib/constants";
 
 // metadataBase vive aquí (en vez de heredarlo de (site)/layout.tsx) porque
@@ -78,6 +79,7 @@ export default function BarksAndPawsLayout({ children }: { children: ReactNode }
     <html lang="es" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <JsonLd data={BP_ORGANIZATION_JSON_LD} />
+        <GoogleAnalytics />
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>
