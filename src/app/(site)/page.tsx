@@ -6,6 +6,7 @@ import { formatPrice } from "@/lib/format";
 import { WHATSAPP_LINK } from "@/lib/constants";
 import ParallaxLayer from "@/components/ParallaxLayer";
 import CustomDesignsCarousel from "@/components/CustomDesignsCarousel";
+import JsonLd from "@/components/JsonLd";
 
 // Los productos se gestionan desde /admin y pueden cambiar en cualquier
 // momento, así que esta página no debe quedar cacheada como HTML estático
@@ -13,6 +14,55 @@ import CustomDesignsCarousel from "@/components/CustomDesignsCarousel";
 export const dynamic = "force-dynamic";
 
 const VALUE_TAGS = ["Reutilizable", "Hecho a pedido", "Diseño autoral", "Durable"];
+
+// FAQ visible en el home + su propio FAQPage JSON-LD — es lo que más
+// ayuda a que un crawler de IA responda con datos exactos en vez de
+// inventar (materiales, tiempos, mínimos, cómo ordenar). Las respuestas
+// se mantienen a propósito generales donde el dato varía caso por caso
+// (material exacto, tiempo exacto, mínimo exacto) en vez de inventar un
+// número o especificación concreta que podría no ser cierta — y
+// concretas donde el dato sí es un hecho fijo del negocio (qué se
+// personaliza, los dos canales de pedido: tienda en línea vs. WhatsApp).
+const FAQ_ITEMS = [
+  {
+    question: "¿Qué personalizan en Vibra Sagrada?",
+    answer:
+      "Personalizamos totes (tote bags) y playeras con tu diseño, nombre, frase o arte propio — cada pieza se hace a tu medida, no es producto de catálogo genérico. También tenemos Barks & Paws, nuestra línea para mascotas: tags/placas para perro, bandanas, collares, tazas y playeras a juego con tu mascota.",
+  },
+  {
+    question: "¿De qué materiales están hechas las piezas?",
+    answer:
+      "Elegimos materiales pensados para que la pieza dure, no solo para que se vea bien el primer día. Si tienes dudas sobre el material de un producto específico, pregúntanos por WhatsApp antes de ordenar y te confirmamos.",
+  },
+  {
+    question: "¿Cuánto tardan en entregar un pedido?",
+    answer:
+      "El tiempo de entrega depende del producto y de la personalización que pidas. Te confirmamos el tiempo estimado exacto al momento de hacer tu pedido.",
+  },
+  {
+    question: "¿Hay un mínimo de pedido?",
+    answer:
+      "El mínimo de pedido puede variar según el producto. Escríbenos por WhatsApp y te confirmamos si aplica para lo que quieres ordenar.",
+  },
+  {
+    question: "¿Cómo se hace un pedido?",
+    answer:
+      "Los totes y playeras de la tienda en línea se piden directo ahí, con pago en línea. Para un diseño 100% a tu medida, o para productos de Barks & Paws, escríbenos por WhatsApp, platicamos tu idea y te confirmamos precio y tiempos antes de producir.",
+  },
+];
+
+const FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 
 export default async function HomePage() {
   // Destacados los elige la marca a mano desde /admin (checkbox "Mostrar en
@@ -235,6 +285,33 @@ export default async function HomePage() {
             Conoce Barks &amp; Paws →
           </span>
         </Link>
+      </section>
+
+      {/* PREGUNTAS FRECUENTES — <details>/<summary> nativo: el contenido
+          vive en el HTML sin importar si está colapsado o no, así que un
+          crawler (de búsqueda o de IA) lo lee igual sin necesitar JS para
+          "abrir" cada pregunta. El FAQPage JSON-LD de abajo es el mismo
+          contenido en formato estructurado. */}
+      <section id="faq" className="scroll-mt-20 border-b-2 border-brand-black bg-brand-cream">
+        <JsonLd data={FAQ_JSON_LD} />
+        <div className="mx-auto max-w-3xl px-6 py-20">
+          <h2 className="text-center text-2xl font-extrabold text-black sm:text-3xl">
+            Preguntas frecuentes
+          </h2>
+          <div className="mt-10 space-y-4">
+            {FAQ_ITEMS.map((item) => (
+              <details key={item.question} className="card-pop group px-5 py-4">
+                <summary className="cursor-pointer list-none font-heading text-base font-bold text-black marker:content-none">
+                  <span className="flex items-center justify-between gap-4">
+                    {item.question}
+                    <span className="shrink-0 text-xl transition group-open:rotate-45">+</span>
+                  </span>
+                </summary>
+                <p className="mt-3 font-body text-sm text-black/70">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
     </div>
   );
