@@ -49,6 +49,10 @@ const FAQ_ITEMS = [
     answer:
       "Los totes y playeras de la tienda en línea se piden directo ahí, con pago en línea. Para un diseño 100% a tu medida, o para productos de Barks & Paws, escríbenos por WhatsApp, platicamos tu idea y te confirmamos precio y tiempos antes de producir.",
   },
+  {
+    question: "¿Hacen envíos?",
+    answer: "Sí, se hacen envíos a todo el país.",
+  },
 ];
 
 const FAQ_JSON_LD = {
