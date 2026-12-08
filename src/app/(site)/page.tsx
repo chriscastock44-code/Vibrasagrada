@@ -88,7 +88,7 @@ export default async function HomePage() {
       <section className="relative overflow-hidden">
         <ParallaxLayer
           speed={0.28}
-          className="pointer-events-none absolute -right-28 top-10 -z-10 h-40 w-40 -rotate-6 border-2 border-brand-black sm:-right-16 sm:h-56 sm:w-56"
+          className="pointer-events-none absolute -right-28 top-10 -z-10 h-40 w-40 -rotate-6 border-2 border-brand-black min-[900px]:-right-16 min-[900px]:h-56 min-[900px]:w-56"
           style={{
             backgroundColor: "var(--brand-navy)",
             backgroundImage:
@@ -158,7 +158,7 @@ export default async function HomePage() {
                 Sube la foto de modelo/producto desde /admin/home
               </div>
             )}
-            <span className="font-editorial absolute -right-4 -top-4 flex h-24 w-24 rotate-[10deg] items-center justify-center rounded-full border-2 border-brand-black bg-brand-blue text-center text-xs uppercase leading-tight text-black sm:h-28 sm:w-28">
+            <span className="font-editorial absolute -right-4 -top-4 flex h-32 w-32 rotate-[10deg] items-center justify-center rounded-full border-2 border-brand-black bg-brand-blue text-center text-sm uppercase leading-tight text-black sm:h-36 sm:w-36">
               Pieza
               <br />
               Única
