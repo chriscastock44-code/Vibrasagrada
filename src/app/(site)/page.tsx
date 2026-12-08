@@ -105,19 +105,19 @@ export default async function HomePage() {
         </ParallaxLayer>
 
         <div className="mx-auto max-w-6xl px-6 py-20 text-center sm:py-28">
-          <p className="mb-6 font-body text-xs font-semibold tracking-[0.3em] text-brand-navy uppercase">
-            Piezas con historia
-            <br />
-            no con etiqueta
-          </p>
           <Image
             src="/brand/logo.png"
             alt="Vibra Sagrada"
             width={520}
             height={274}
             priority
-            className="mx-auto h-auto w-64 sm:w-80"
+            className="mx-auto h-auto w-28 sm:w-36"
           />
+          <h1 className="font-editorial mx-auto mt-8 max-w-4xl text-balance text-5xl leading-[0.95] uppercase text-black sm:text-7xl md:text-8xl">
+            Piezas con historia
+            <br />
+            <span className="text-brand-pink">no con etiqueta</span>
+          </h1>
           <p className="mx-auto mt-8 max-w-xl text-balance font-body text-black/70">
             Cuéntanos tu historia y la convertimos en una pieza que no vas a
             querer quitarte.
@@ -138,46 +138,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* HISTORIA DE MARCA — copy real del brandbook (sección "Esencia de marca") */}
-      <section className="relative overflow-hidden bg-brand-navy text-brand-cream">
-        <ParallaxLayer
-          speed={0.14}
-          className="pointer-events-none absolute -bottom-16 right-[-6%] -z-10 opacity-40"
-        >
-          <Image
-            src="/brand/icon-negative.png"
-            alt=""
-            width={190}
-            height={119}
-            className="h-32 w-auto sm:h-44"
-          />
-        </ParallaxLayer>
-
-        <div className="mx-auto max-w-3xl px-6 py-20 text-center">
-          <h2 className="text-2xl font-extrabold sm:text-3xl">Qué es Vibra Sagrada</h2>
-          <p className="mt-6 text-balance text-brand-cream/80">
-            Vibra Sagrada transforma historias personales, recuerdos y
-            vínculos emocionales en piezas textiles diseñadas para durar. A
-            través de procesos de diseño, impresión y estampado
-            completamente autorales, desarrollamos tote bags y playeras que
-            buscan alejarse de la lógica del consumo rápido y la producción
-            masiva.
-          </p>
-          <blockquote className="mx-auto mt-10 max-w-xl rounded-2xl border-2 border-brand-cream/30 bg-black/20 px-6 py-5 text-balance font-heading text-lg font-semibold">
-            &ldquo;Cuando un diseño nace de una historia real, la prenda deja
-            de ser ropa y se convierte en algo que no se quiere
-            reemplazar.&rdquo;
-          </blockquote>
-        </div>
-      </section>
+      {customDesignImages.length > 0 && (
+        <section className="pattern-raya border-b-2 border-brand-black">
+          {/* El margen a los lados y las flechas de navegación viven dentro
+              del propio componente del carrusel. */}
+          <div className="py-14">
+            <CustomDesignsCarousel images={customDesignImages} />
+          </div>
+        </section>
+      )}
 
       {/* DISEÑOS PERSONALIZADOS — dos bloques separados: el texto sobre
           fondo crema, y el carrusel sobre el patrón "Raya Sagrada" a color
-          completo (sin diluir). El carrusel de fotos se administra aparte
-          en /admin/disenos-personalizados. */}
+          completo (sin diluir), arriba. El carrusel de fotos se administra
+          aparte en /admin/disenos-personalizados. */}
       <section className="border-b-2 border-brand-black bg-brand-cream">
         <div className="mx-auto max-w-3xl px-6 py-20 text-center">
-          <h2 className="text-2xl font-extrabold text-black sm:text-3xl">
+          <h2 className="font-editorial text-3xl uppercase text-black sm:text-4xl">
             Diseños personalizados
           </h2>
           <div className="mx-auto mt-6 max-w-2xl space-y-4 text-balance font-body text-black/70">
@@ -209,15 +186,38 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {customDesignImages.length > 0 && (
-        <section className="pattern-raya border-b-2 border-brand-black">
-          {/* El margen a los lados y las flechas de navegación viven dentro
-              del propio componente del carrusel. */}
-          <div className="py-14">
-            <CustomDesignsCarousel images={customDesignImages} />
-          </div>
-        </section>
-      )}
+      {/* HISTORIA DE MARCA — copy real del brandbook (sección "Esencia de marca") */}
+      <section className="relative overflow-hidden bg-brand-navy text-brand-cream">
+        <ParallaxLayer
+          speed={0.14}
+          className="pointer-events-none absolute -bottom-16 right-[-6%] -z-10 opacity-40"
+        >
+          <Image
+            src="/brand/icon-negative.png"
+            alt=""
+            width={190}
+            height={119}
+            className="h-32 w-auto sm:h-44"
+          />
+        </ParallaxLayer>
+
+        <div className="mx-auto max-w-3xl px-6 py-20 text-center">
+          <h2 className="font-editorial text-3xl uppercase sm:text-4xl">Qué es Vibra Sagrada</h2>
+          <p className="mt-6 text-balance text-brand-cream/80">
+            Vibra Sagrada transforma historias personales, recuerdos y
+            vínculos emocionales en piezas textiles diseñadas para durar. A
+            través de procesos de diseño, impresión y estampado
+            completamente autorales, desarrollamos tote bags y playeras que
+            buscan alejarse de la lógica del consumo rápido y la producción
+            masiva.
+          </p>
+          <blockquote className="mx-auto mt-10 max-w-xl rounded-2xl border-2 border-brand-cream/30 bg-black/20 px-6 py-5 text-balance font-heading text-lg font-semibold">
+            &ldquo;Cuando un diseño nace de una historia real, la prenda deja
+            de ser ropa y se convierte en algo que no se quiere
+            reemplazar.&rdquo;
+          </blockquote>
+        </div>
+      </section>
 
       {/* PRODUCTOS DESTACADOS — fondo crema, para diferenciarla del resto
           de secciones (navy arriba, negro del footer abajo). */}
@@ -225,7 +225,7 @@ export default async function HomePage() {
         <section className="relative overflow-hidden border-y-2 border-brand-black bg-brand-cream">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <div className="mb-10 flex items-end justify-between">
-              <h2 className="text-2xl font-extrabold text-black">Destacados</h2>
+              <h2 className="font-editorial text-3xl uppercase text-black">Destacados</h2>
               <Link
                 href="/tienda?categoria=todos"
                 className="font-body text-sm font-semibold text-black underline decoration-2 underline-offset-4 hover:text-white"
@@ -251,7 +251,7 @@ export default async function HomePage() {
                       </div>
                     )}
                   </div>
-                  <h3 className="mt-4 font-heading text-sm font-bold text-black">
+                  <h3 className="font-editorial mt-4 text-base uppercase text-black">
                     {product.name}
                   </h3>
                   <p className="font-body text-sm text-black/70">
@@ -299,13 +299,13 @@ export default async function HomePage() {
       <section id="faq" className="scroll-mt-20 border-b-2 border-brand-black bg-brand-cream">
         <JsonLd data={FAQ_JSON_LD} />
         <div className="mx-auto max-w-3xl px-6 py-20">
-          <h2 className="text-center text-2xl font-extrabold text-black sm:text-3xl">
+          <h2 className="font-editorial text-center text-3xl uppercase text-black sm:text-4xl">
             Preguntas frecuentes
           </h2>
           <div className="mt-10 space-y-4">
             {FAQ_ITEMS.map((item) => (
               <details key={item.question} className="card-pop group px-5 py-4">
-                <summary className="cursor-pointer list-none font-heading text-base font-bold text-black marker:content-none">
+                <summary className="cursor-pointer list-none text-base font-bold text-black marker:content-none">
                   <span className="flex items-center justify-between gap-4">
                     {item.question}
                     <span className="shrink-0 text-xl transition group-open:rotate-45">+</span>

@@ -69,7 +69,7 @@ h1, h2, h3, h4, .font-heading {
     border-radius: 999px;
     border-width: 2px;
     border-color: var(--brand-black);
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
     font-weight: 700;
     box-shadow: 3px 3px 0 var(--brand-black);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -98,6 +98,13 @@ h1, h2, h3, h4, .font-heading {
     border-radius: 1rem;
     background: #ffffff;
     box-shadow: 4px 4px 0 var(--brand-black);
+  }
+
+  /* Tipografía editorial para el nuevo look del home (más grande y
+     condensada, inspirado en FORME) — se usa solo donde se aplica esta
+     clase, no reemplaza --font-heading en el resto del sitio. */
+  .font-editorial {
+    font-family: "Anton", system-ui, sans-serif;
   }
 
   .tag-pop {
