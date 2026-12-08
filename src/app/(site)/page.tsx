@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getFeaturedProducts } from "@/lib/products";
 import { getAllCustomDesignImages } from "@/lib/customDesignImages";
+import { getSiteSetting, HOME_HERO_IMAGE_KEY } from "@/lib/siteSettings";
 import { formatPrice } from "@/lib/format";
 import { WHATSAPP_LINK } from "@/lib/constants";
 import ParallaxLayer from "@/components/ParallaxLayer";
@@ -73,6 +74,10 @@ export default async function HomePage() {
   // Destacados"), no son automáticamente los últimos productos creados.
   const featured = await getFeaturedProducts();
   const customDesignImages = await getAllCustomDesignImages();
+  // Foto de modelo/producto del hero — se sube desde /admin/home; mientras
+  // no se suba ninguna, se muestra un recuadro de placeholder en su lugar
+  // en vez de inventar una imagen de stock.
+  const heroImageUrl = await getSiteSetting(HOME_HERO_IMAGE_KEY);
 
   return (
     <div>
@@ -104,36 +109,60 @@ export default async function HomePage() {
           <span />
         </ParallaxLayer>
 
-        <div className="mx-auto max-w-6xl px-6 py-20 text-center sm:py-28">
-          <Image
-            src="/brand/logo.png"
-            alt="Vibra Sagrada"
-            width={520}
-            height={274}
-            priority
-            className="mx-auto h-auto w-28 sm:w-36"
-          />
-          <h1 className="font-editorial mx-auto mt-8 max-w-4xl text-balance text-5xl leading-[0.95] uppercase text-black sm:text-7xl md:text-8xl">
-            Piezas con historia
-            <br />
-            <span className="text-brand-pink">no con etiqueta</span>
-          </h1>
-          <p className="mx-auto mt-8 max-w-xl text-balance font-body text-black/70">
-            Cuéntanos tu historia y la convertimos en una pieza que no vas a
-            querer quitarte.
-          </p>
-          <div className="mt-10">
-            <Link href="/tienda" className="btn-pop btn-pop-primary px-8 py-3 text-sm">
-              Ver la tienda
-            </Link>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-10 px-6 py-16 sm:gap-14 sm:py-24">
+          <div className="min-w-0 flex-1 basis-[28rem]">
+            <div className="mb-5 flex items-center gap-2">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-pink" />
+              <span className="font-body text-xs font-bold uppercase tracking-[0.22em] text-black/65">
+                Hecho a mano · pieza única
+              </span>
+            </div>
+            <h1 className="font-editorial text-5xl leading-[0.95] uppercase text-black sm:text-7xl">
+              Piezas con historia
+              <br />
+              <span className="text-brand-pink">no con etiqueta</span>
+            </h1>
+            <p className="mt-7 max-w-md text-balance font-body text-black/70">
+              Cuéntanos tu historia y la convertimos en una pieza que no vas a
+              querer quitarte.
+            </p>
+            <div className="mt-9">
+              <Link href="/tienda" className="btn-pop btn-pop-primary px-8 py-3 text-sm">
+                Ver la tienda
+              </Link>
+            </div>
+            <div className="mt-10 flex flex-wrap items-center gap-2">
+              {VALUE_TAGS.map((tag) => (
+                <span key={tag} className="tag-pop bg-white">
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
-            {VALUE_TAGS.map((tag) => (
-              <span key={tag} className="tag-pop bg-white">
-                {tag}
-              </span>
-            ))}
+          <div className="relative min-w-[17.5rem] flex-1 basis-[22rem]">
+            {heroImageUrl ? (
+              <div className="card-pop aspect-[3/4] w-full overflow-hidden">
+                {/* Cloudinary no está en next.config.mjs como dominio de
+                    next/image (mismo motivo que en "Destacados" más abajo),
+                    así que esta es una <img> normal. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={heroImageUrl}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ) : (
+              <div className="card-pop flex aspect-[3/4] w-full items-center justify-center bg-brand-navy px-6 text-center font-body text-sm text-brand-cream/70">
+                Sube la foto de modelo/producto desde /admin/home
+              </div>
+            )}
+            <span className="font-editorial absolute -right-4 -top-4 flex h-24 w-24 rotate-[10deg] items-center justify-center rounded-full border-2 border-brand-black bg-brand-blue text-center text-xs uppercase leading-tight text-black sm:h-28 sm:w-28">
+              Pieza
+              <br />
+              Única
+            </span>
           </div>
         </div>
       </section>

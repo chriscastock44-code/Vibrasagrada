@@ -29,6 +29,9 @@ export default function AdminNav() {
           </span>
         </Link>
         <nav className="flex items-center gap-6 font-body text-sm font-medium">
+          <Link href="/admin/home" className="hover:text-brand-navy">
+            Portada del home
+          </Link>
           <Link href="/admin/productos/nuevo" className="hover:text-brand-navy">
             + Nuevo producto
           </Link>

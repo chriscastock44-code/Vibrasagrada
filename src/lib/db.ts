@@ -99,6 +99,14 @@ async function initSchema(): Promise<void> {
       sortOrder INTEGER NOT NULL DEFAULT 0,
       createdAt TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    -- Valores sueltos configurables desde /admin (por ahora solo la foto
+    -- de modelo/producto del hero del home) sin necesitar una tabla nueva
+    -- por cada campo.
+    CREATE TABLE IF NOT EXISTS site_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL DEFAULT ''
+    );
   `);
 }
 
