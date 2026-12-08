@@ -158,7 +158,7 @@ export default async function HomePage() {
                 Sube la foto de modelo/producto desde /admin/home
               </div>
             )}
-            <span className="font-editorial absolute -right-4 -top-4 flex h-32 w-32 rotate-[10deg] items-center justify-center rounded-full border-2 border-brand-black bg-brand-blue text-center text-sm uppercase leading-tight text-black sm:h-36 sm:w-36">
+            <span className="font-editorial absolute -right-4 -top-4 flex h-24 w-24 rotate-[10deg] items-center justify-center rounded-full border-2 border-brand-black bg-brand-blue text-center text-[0.975rem] uppercase leading-tight text-black sm:h-28 sm:w-28">
               Pieza
               <br />
               Única
