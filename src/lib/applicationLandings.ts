@@ -1140,3 +1140,13 @@ export function getComboUrls(productKey: string, techniqueKey: string) {
 export function getCombosForProduct(productKey: string): Combo[] {
   return COMBOS.filter((c) => c.productKey === productKey);
 }
+
+// La misma técnica aplicada a otros productos, en el orden en que aparecen
+// en PRODUCTS — para el link interno cruzado "esta técnica en otros
+// productos" (p. ej. desde playera×bordado hacia tote×bordado). Antes del
+// Sprint 1 solo existía el cruce inverso (getCombosForProduct); esto refuerza
+// "bordado" (o cualquier técnica) como tema transversal entre productos, no
+// solo dentro de un mismo producto.
+export function getCombosForTechnique(techniqueKey: string): Combo[] {
+  return COMBOS.filter((c) => c.techniqueKey === techniqueKey);
+}

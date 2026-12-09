@@ -4,7 +4,9 @@ import {
 } from "@/lib/constants";
 import {
   getCombosForProduct,
+  getCombosForTechnique,
   getComboUrls,
+  getProduct,
   getTechnique,
   type Combo,
   type Locale,
@@ -22,6 +24,7 @@ const UI = {
     ctaTitle: "¿Listo para tu pieza?",
     ctaShop: "Ver en la tienda",
     otherTechniques: (name: string) => `Otras técnicas para ${name.toLowerCase()}`,
+    otherProducts: (name: string) => `${name} en otros productos`,
     backToHub: "← Volver a la guía completa",
   },
   en: {
@@ -33,6 +36,7 @@ const UI = {
     ctaTitle: "Ready for your piece?",
     ctaShop: "View in the shop",
     otherTechniques: (name: string) => `Other techniques for ${name.toLowerCase()}`,
+    otherProducts: (name: string) => `${name} on other products`,
     backToHub: "← Back to the full guide",
   },
 } satisfies Record<Locale, Record<string, unknown>>;
@@ -56,6 +60,14 @@ export default function ComboLanding({
 
   const siblings = getCombosForProduct(product.key).filter(
     (c) => c.techniqueKey !== technique.key,
+  );
+
+  // Cruce inverso al de arriba: la misma técnica en otros productos (p. ej.
+  // desde playera×bordado hacia tote×bordado), para que "bordado" (o
+  // cualquier técnica) quede enlazado como tema transversal entre productos,
+  // no solo dentro de un mismo producto.
+  const sameTechniqueOtherProducts = getCombosForTechnique(technique.key).filter(
+    (c) => c.productKey !== product.key,
   );
 
   const whatsappMessage =
@@ -155,6 +167,30 @@ export default function ComboLanding({
                     className="tag-pop bg-white hover:bg-brand-pink"
                   >
                     {siblingTechnique[locale].name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+
+      {sameTechniqueOtherProducts.length > 0 && (
+        <nav className="mt-6">
+          <h2 className="font-heading text-base font-bold">
+            {t.otherProducts(techniqueCopy.name)}
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {sameTechniqueOtherProducts.map((sibling) => {
+              const siblingProduct = getProduct(sibling.productKey)!;
+              const urls = getComboUrls(sibling.productKey, technique.key);
+              return (
+                <li key={sibling.productKey}>
+                  <Link
+                    href={urls[locale]}
+                    className="tag-pop bg-white hover:bg-brand-pink"
+                  >
+                    {siblingProduct[locale].name}
                   </Link>
                 </li>
               );
