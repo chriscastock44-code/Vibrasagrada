@@ -11,6 +11,8 @@ import "@fontsource/poppins/700.css";
 import "../globals.css";
 import JsonLd from "@/components/JsonLd";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import ConsentGate from "@/components/ConsentGate";
+import CookieBanner from "@/components/CookieBanner";
 import { SITE_URL, INSTAGRAM_URL } from "@/lib/constants";
 
 // Layout raíz propio (su propio <html>), igual que /admin, /catalogo y
@@ -83,8 +85,11 @@ export default function AplicacionesLayout({ children }: { children: ReactNode }
     <html lang="es" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-brand-cream">
         <JsonLd data={ORGANIZATION_JSON_LD} />
-        <GoogleAnalytics />
+        <ConsentGate>
+          <GoogleAnalytics />
+        </ConsentGate>
         {children}
+        <CookieBanner locale="es" />
       </body>
     </html>
   );

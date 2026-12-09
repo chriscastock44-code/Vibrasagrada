@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { getAllInstagramPosts } from "@/lib/instagramPosts";
+import { CONTACT_EMAIL } from "@/lib/constants";
 
 const INSTAGRAM_HANDLE = "vibra_sagrada_mx";
 const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
@@ -114,9 +116,12 @@ export default async function Footer() {
               Instagram
             </a>
             {/* TODO: confirmar dominio real de contacto una vez definido */}
-            <a href="mailto:hola@vibrasagrada.com" className="hover:text-brand-yellow">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-brand-yellow">
               Contacto
             </a>
+            <Link href="/aviso-de-privacidad" className="hover:text-brand-yellow">
+              Aviso de privacidad
+            </Link>
           </div>
         </div>
         <p className="mt-8 font-body text-xs text-brand-cream/50">

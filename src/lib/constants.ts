@@ -27,3 +27,9 @@ export const BP_INSTAGRAM_URL =
 // texto plano en el HTML de cada visita, así que no hace falta variable de
 // entorno para esto.
 export const GA_MEASUREMENT_ID = "G-CHG2R4XHR9";
+
+// Correo de contacto usado en el footer y en el aviso de privacidad (para
+// ejercer derechos ARCO). Mismo dominio pendiente de confirmar que ya
+// señalaba el TODO histórico de Footer.tsx — centralizado aquí para que,
+// el día que se confirme, se actualice en un solo lugar.
+export const CONTACT_EMAIL = "hola@vibrasagrada.com";

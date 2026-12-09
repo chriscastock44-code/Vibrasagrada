@@ -14,6 +14,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import ConsentGate from "@/components/ConsentGate";
+import CookieBanner from "@/components/CookieBanner";
 import { SITE_URL, INSTAGRAM_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -95,12 +97,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-full flex flex-col">
         <JsonLd data={ORGANIZATION_JSON_LD} />
         <JsonLd data={WEBSITE_JSON_LD} />
-        <GoogleAnalytics />
+        <ConsentGate>
+          <GoogleAnalytics />
+        </ConsentGate>
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
         </CartProvider>
+        <CookieBanner locale="es" />
       </body>
     </html>
   );

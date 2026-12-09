@@ -52,6 +52,9 @@ export default function BpFooter() {
             <Link href="/" className="hover:text-brand-bp-teal">
               Vibra Sagrada
             </Link>
+            <Link href="/aviso-de-privacidad" className="hover:text-brand-bp-teal">
+              Aviso de privacidad
+            </Link>
           </div>
         </div>
         <p className="mt-8 font-body text-xs text-brand-cream/70">by Vibra Sagrada</p>

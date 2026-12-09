@@ -4,19 +4,30 @@ import type { Locale } from "@/lib/applicationLandings";
 
 const COPY: Record<
   Locale,
-  { cta: string; shop: string; bp: string; switchLabel: string }
+  {
+    cta: string;
+    shop: string;
+    bp: string;
+    switchLabel: string;
+    privacy: string;
+    privacyHref: string;
+  }
 > = {
   es: {
     cta: "Escríbenos por WhatsApp",
     shop: "Tienda Vibra Sagrada",
     bp: "Barks & Paws",
     switchLabel: "In English",
+    privacy: "Aviso de privacidad",
+    privacyHref: "/aviso-de-privacidad",
   },
   en: {
     cta: "Message us on WhatsApp",
     shop: "Vibra Sagrada shop",
     bp: "Barks & Paws",
     switchLabel: "En español",
+    privacy: "Privacy notice",
+    privacyHref: "/en/privacy-notice",
   },
 };
 
@@ -47,6 +58,9 @@ export default function AppFooter({
           </Link>
           <Link href="/barks-and-paws" className="hover:text-brand-yellow">
             {t.bp}
+          </Link>
+          <Link href={t.privacyHref} className="hover:text-brand-yellow">
+            {t.privacy}
           </Link>
         </div>
         <div className="flex items-center gap-4 font-body text-xs text-brand-cream/70">
