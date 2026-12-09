@@ -15,6 +15,8 @@ const UI: Record<
     intro: string;
     vibraSagradaHeading: string;
     barksAndPawsHeading: string;
+    comparisonsHeading: string;
+    sublimadoVsDtfLabel: string;
   }
 > = {
   es: {
@@ -24,6 +26,8 @@ const UI: Record<
       "En Vibra Sagrada y Barks & Paws no usamos una sola técnica para todo: cada producto y cada tipo de diseño tiene una técnica de personalización que le queda mejor — sublimado, estampado, vinil textil, DTF, DTF UV, vinil puff, bordado o intervenciones artísticas hechas a mano. Esta guía explica, producto por producto, qué hace cada técnica, en qué se diferencia de las demás y cómo elegir la correcta según tu diseño. Si no sabes cuál te conviene, también puedes escribirnos directo por WhatsApp y te ayudamos a decidir.",
     vibraSagradaHeading: "Vibra Sagrada",
     barksAndPawsHeading: "Barks & Paws (mascotas)",
+    comparisonsHeading: "Comparativas",
+    sublimadoVsDtfLabel: "Sublimado vs DTF: ¿cuál elegir?",
   },
   en: {
     eyebrow: "Technique guide",
@@ -32,6 +36,8 @@ const UI: Record<
       "At Vibra Sagrada and Barks & Paws we don't use one technique for everything: every product and every kind of design has a customization technique that fits it best — sublimation, screen printing, heat transfer vinyl, DTF, UV DTF, puff vinyl, embroidery, or hand-made artistic interventions. This guide explains, product by product, what each technique does, how it differs from the others, and how to pick the right one for your design. If you're not sure which one fits, you can also message us directly on WhatsApp and we'll help you decide.",
     vibraSagradaHeading: "Vibra Sagrada",
     barksAndPawsHeading: "Barks & Paws (pets)",
+    comparisonsHeading: "Comparisons",
+    sublimadoVsDtfLabel: "Sublimation vs DTF: which one to pick?",
   },
 };
 
@@ -85,6 +91,18 @@ export default function AppHub({ locale }: { locale: Locale }) {
 
       <h2 className="font-heading mt-10 text-xl font-bold">{t.barksAndPawsHeading}</h2>
       {renderProductGroup(barksAndPawsProducts)}
+
+      <h2 className="font-heading mt-10 text-xl font-bold">{t.comparisonsHeading}</h2>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        <li>
+          <Link
+            href={locale === "es" ? "/aplicaciones/guia-sublimado-vs-dtf" : "/en/applications/guide-sublimation-vs-dtf"}
+            className="tag-pop bg-brand-cream hover:bg-brand-yellow"
+          >
+            {t.sublimadoVsDtfLabel}
+          </Link>
+        </li>
+      </ul>
     </article>
   );
 }
