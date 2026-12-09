@@ -4,11 +4,30 @@ import { getAllProducts } from "@/lib/products";
 import { formatPrice } from "@/lib/format";
 import type { ProductCategory } from "@/lib/types";
 
+// El merge de metadata de Next es por-key y NO profundo (ver docs): en
+// cuanto una página hija define su propio "openGraph", reemplaza TODO el
+// objeto heredado del layout padre, imagen incluida — por eso aquí no
+// basta con poner solo "url", hay que repetir type/siteName/locale/images
+// del layout para no perder la imagen OG de esta página.
 export const metadata = {
   title: "Tienda",
   description:
     "Totes personalizados y playeras personalizadas hechas a tu medida. Diseño autoral, hecho a pedido, con envíos en México.",
   alternates: { canonical: "/tienda" },
+  openGraph: {
+    type: "website",
+    siteName: "Vibra Sagrada",
+    locale: "es_MX",
+    url: "/tienda",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Vibra Sagrada — Totes y playeras personalizados",
+      },
+    ],
+  },
 };
 
 // Products are managed through /admin and can change at any time, so this

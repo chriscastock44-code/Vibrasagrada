@@ -43,9 +43,17 @@ export async function generateMetadata({
     title: product.name,
     description,
     alternates: { canonical: `/tienda/${product.slug}` },
+    // Next hace merge por-key, no profundo: al definir "openGraph" aquí se
+    // reemplaza TODO el objeto heredado de (site)/layout.tsx, así que hay
+    // que repetir type/siteName/locale (antes se perdían en silencio) y
+    // agregar la url propia de este producto.
     openGraph: {
+      type: "website",
+      siteName: "Vibra Sagrada",
+      locale: "es_MX",
       title: product.name,
       description,
+      url: `/tienda/${product.slug}`,
       images: product.images[0] ? [{ url: product.images[0] }] : undefined,
     },
   };

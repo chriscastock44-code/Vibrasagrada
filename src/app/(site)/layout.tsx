@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource/baloo-2/600.css";
 import "@fontsource/baloo-2/700.css";
@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Vibra Sagrada",
     locale: "es_MX",
+    url: "/",
     images: [
       {
         url: "/og-image.png",
@@ -48,6 +49,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/og-image.png"],
   },
+};
+
+// themeColor va en su propio export "viewport" (no en "metadata") desde
+// Next 14 — usa el azul de marca (el mismo del ícono/logo) para que la
+// barra del navegador en móvil combine con la marca en vez de quedar
+// genérica.
+export const viewport: Viewport = {
+  themeColor: "#00a7df",
 };
 
 // Organization + OnlineStore en un solo nodo JSON-LD (schema.org permite

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource/baloo-2/600.css";
 import "@fontsource/baloo-2/700.css";
@@ -21,10 +21,12 @@ import { SITE_URL, BP_INSTAGRAM_URL } from "@/lib/constants";
 // Open Graph de esta página resolverían mal.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/barks-and-paws" },
   openGraph: {
     type: "website",
     siteName: "Barks & Paws",
     locale: "es_MX",
+    url: "/barks-and-paws",
     images: [
       {
         url: "/brand/barks-and-paws-og-image.png",
@@ -38,6 +40,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/brand/barks-and-paws-og-image.png"],
   },
+};
+
+// themeColor propio (indigo de marca Barks & Paws, no el azul de Vibra
+// Sagrada) — ver el comentario equivalente en (site)/layout.tsx.
+export const viewport: Viewport = {
+  themeColor: "#4840cb",
 };
 
 // Barks & Paws como Organization aparte (marca hija de Vibra Sagrada) para
