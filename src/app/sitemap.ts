@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllProducts } from "@/lib/products";
 import { SITE_URL } from "@/lib/constants";
+import { COMBOS, getComboUrls } from "@/lib/applicationLandings";
 
 // Sitemap dinámico: antes no existía ninguno. Se jala directo de la base
 // de datos así que siempre refleja los productos reales (activos) de la
@@ -18,6 +19,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
     priority: 0.8,
   }));
+
+  // Las 19 páginas de combo producto×técnica (ver src/lib/
+  // applicationLandings.ts), en ambos idiomas: 38 URLs. No están en ningún
+  // menú del sitio (ver comentario en aplicaciones/layout.tsx) pero sí se
+  // anuncian aquí para que Google y los crawlers de IA las descubran e
+  // indexen — ese es justo el propósito de esta guía "oculta".
+  const applicationEntries: MetadataRoute.Sitemap = COMBOS.flatMap(
+    ({ productKey, techniqueKey }) => {
+      const urls = getComboUrls(productKey, techniqueKey);
+      return [
+        {
+          url: `${SITE_URL}${urls.es}`,
+          lastModified: new Date(),
+          changeFrequency: "monthly" as const,
+          priority: 0.6,
+        },
+        {
+          url: `${SITE_URL}${urls.en}`,
+          lastModified: new Date(),
+          changeFrequency: "monthly" as const,
+          priority: 0.6,
+        },
+      ];
+    },
+  );
 
   return [
     {
@@ -38,6 +64,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${SITE_URL}/aplicaciones`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/en/applications`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
     ...productEntries,
+    ...applicationEntries,
   ];
 }
